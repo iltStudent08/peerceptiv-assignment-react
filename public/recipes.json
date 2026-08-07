@@ -1,0 +1,16 @@
+[
+  {
+    "id": "1",
+    "name": "Tomato Pasta",
+    "description": "Simple pasta with garlic and tomato sauce.",
+    "ingredients": ["Pasta", "Tomato sauce", "Garlic", "Olive oil"],
+    "authorEmail": "chef@example.com"
+  },
+  {
+    "id": "2",
+    "name": "Avocado Toast",
+    "description": "Quick breakfast with ripe avocado and lemon.",
+    "ingredients": ["Bread", "Avocado", "Lemon", "Salt"],
+    "authorEmail": "homecook@example.com"
+  }
+]

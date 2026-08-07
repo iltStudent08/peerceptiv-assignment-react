@@ -1,0 +1,9 @@
+The application is organized around route-level pages and reusable UI/state layers to keep each concern focused. At the top level, `main.tsx` composes `BrowserRouter` and `RecipeProvider`, then renders `App`. `App` owns route definitions only: a recipe list route (`/`), recipe detail route (`/recipes/:id`), and add form route (`/add`). This keeps routing logic centralized while allowing each page (`HomePage`, `RecipeDetailPage`, `AddRecipePage`) to manage only page-specific rendering and behavior.
+
+For component hierarchy, I extracted `Layout` and `RecipeCard` as reusable presentation units. `Layout` demonstrates composition using the `children` prop pattern, wrapping shared navigation and page shell around route content. `RecipeCard` receives typed props and displays per-recipe summary actions, which keeps list rendering in `HomePage` simple and declarative.
+
+State is split by responsibility. Remote recipe loading state (`loading`, `error`, `recipes`) lives in a custom hook, `useRecipes`, because that logic is reusable across list/detail pages and needs side-effect lifecycle handling with cleanup (`AbortController`). Cross-page mutable state that should not be prop-drilled—user-created recipes and favorites—lives in Context (`RecipeContext`) with a provider and custom `useRecipeContext` consumer hook.
+
+For forms, `AddRecipePage` uses controlled inputs with local `useState`, a single `handleChange` using computed property names, and explicit validation errors for required fields and email format. On success, it normalizes form values, adds a recipe through context, and navigates to the detail route, showing how routing and shared state integrate.
+
+Data fetching follows a three-state pattern (`loading`, `success`, `error`) through `useRecipes`, making behavior explicit and testable.
